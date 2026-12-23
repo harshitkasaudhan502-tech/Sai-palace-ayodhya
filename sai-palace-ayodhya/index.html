@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai Palace Ayodhya | Hotel &amp; Rooms on Airport Road</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased selection:bg-brand-100 selection:text-brand-800 min-h-screen flex flex-col">
+
+  <!-- Shared Top Navigation (Hotel Pages vs Separate Tours & Travels Pages) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Hotel Brand (shown on Hotel pages) -->
+      <a id="brandHotel" href="#/home" data-route="home" class="nav-route flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-lg bg-brand-700 text-amber-100 flex items-center justify-center font-serif font-bold text-lg shadow-sm">SP</span>
+        <div class="leading-tight">
+          <span class="block font-serif font-bold text-lg text-stone-900 tracking-tight">Sai Palace</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-widest text-gold-600">Hotel • Ayodhya</span>
+        </div>
+      </a>
+
+      <!-- Tours & Travels Brand (shown on Tour & Transport pages) -->
+      <a id="brandTours" href="#/tours" data-route="tours" class="nav-route hidden flex items-center gap-2.5 shrink-0">
+        <img
+          src="images/logo-sai-tour-travels.jpg"
+          alt="Sai Tour and Travels Ayodhya Logo"
+          class="w-10 h-10 rounded-full object-cover border border-amber-300 shadow-sm shrink-0"
+        />
+        <div class="leading-tight">
+          <span class="block font-serif font-bold text-base sm:text-lg text-stone-900 tracking-tight">Sai Tour &amp; Travels</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-widest text-gold-600">Ayodhya</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation: Hotel Group | Tours & Travels Group | Contact -->
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1 text-sm font-medium">
+        <a href="#/home" data-route="home" class="nav-route desktop-nav-link px-3 py-2 rounded-lg text-stone-600 hover:text-brand-700 hover:bg-stone-100 transition-colors">Home</a>
+        <a href="#/rooms" data-route="rooms" class="nav-route desktop-nav-link px-3 py-2 rounded-lg text-stone-600 hover:text-brand-700 hover:bg-stone-100 transition-colors">Rooms</a>
+        <a href="#/about" data-route="about" class="nav-route desktop-nav-link px-3 py-2 rounded-lg text-stone-600 hover:text-brand-700 hover:bg-stone-100 transition-colors">About Hotel</a>
+
+        <span class="h-5 w-px bg-stone-300 mx-1.5" aria-hidden="true"></span>
+
+        <a href="#/tours" data-route="tours" class="nav-route desktop-nav-link px-3 py-2 rounded-lg text-stone-600 hover:text-brand-700 hover:bg-stone-100 transition-colors">Tour Packages</a>
+        <a href="#/destinations" data-route="destinations" class="nav-route desktop-nav-link px-3 py-2 rounded-lg text-stone-600 hover:text-brand-700 hover:bg-stone-100 transition-colors">Destinations &amp; Transport</a>
+
+        <span class="h-5 w-px bg-stone-300 mx-1.5" aria-hidden="true"></span>
+
+        <a href="#/contact" data-route="contact" class="nav-route desktop-nav-link px-3 py-2 rounded-lg text-stone-600 hover:text-brand-700 hover:bg-stone-100 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="tel:+918081025310" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium transition-colors shadow-sm shrink-0">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          <span>8081025310</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100 transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Nav Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-stone-200 bg-white px-4 py-3 space-y-1">
+      <p class="px-3 pt-1 pb-0.5 text-[11px] font-semibold uppercase tracking-wider text-stone-400">Hotel Sai Palace Ayodhya</p>
+      <a href="#/home" data-route="home" class="nav-route mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100">Home</a>
+      <a href="#/rooms" data-route="rooms" class="nav-route mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100">Rooms &amp; Gallery</a>
+      <a href="#/about" data-route="about" class="nav-route mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100">About Hotel</a>
+
+      <p class="px-3 pt-2.5 pb-0.5 text-[11px] font-semibold uppercase tracking-wider text-stone-400 border-t border-stone-100">Sai Tour &amp; Travels Ayodhya</p>
+      <a href="#/tours" data-route="tours" class="nav-route mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100">Tour Packages</a>
+      <a href="#/destinations" data-route="destinations" class="nav-route mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100">Destinations &amp; Transport</a>
+
+      <div class="pt-1 border-t border-stone-100">
+        <a href="#/contact" data-route="contact" class="nav-route mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100">Contact &amp; Book</a>
+      </div>
+      <div class="pt-2 border-t border-stone-100 flex gap-2">
+        <a href="tel:+918081025310" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-brand-700 text-white text-sm font-medium">
+          <i data-lucide="phone" class="w-4 h-4"></i> Call Now
+        </a>
+        <a href="https://wa.me/918081025310" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-emerald-600 text-white text-sm font-medium">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ==================== PAGE 1: HOTEL HOME (HOTEL ONLY) ==================== -->
+    <div id="page-home" class="page-view">
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden bg-stone-900">
+        <img
+          src="images/room-hero.jpg"
+          alt="Sai Palace Ayodhya clean modern guest room"
+          class="absolute inset-0 w-full h-full object-cover opacity-45"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-900/60 to-stone-900/40"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28 lg:py-32">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-amber-100 text-xs font-medium mb-5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>Airport Road, Hansapur, Ayodhya – 224001</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
+              Sai Palace Ayodhya
+            </h1>
+
+            <p class="mt-4 text-base sm:text-lg text-stone-200 leading-relaxed">
+              Comfortable luxury &amp; budget stays for tourists and families, with a dedicated Boutique Hall and B2B booking support — clean rooms starting at <strong class="text-amber-200 font-semibold">₹1,000/night</strong>.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#/rooms" data-route="rooms" class="nav-route inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-medium text-sm sm:text-base transition-colors shadow-md">
+                <span>View Rooms &amp; Rates</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="https://wa.me/918081025310?text=Hello%20Sai%20Palace%20Ayodhya%2C%20I%20would%20like%20to%20enquire%20about%20room%20booking." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm sm:text-base transition-colors shadow-md">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Book on WhatsApp</span>
+              </a>
+              <a href="#/contact" data-route="contact" data-contact-tab="hotel" class="nav-route inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-sm font-medium text-sm sm:text-base transition-colors">
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                <span>Contact Hotel</span>
+              </a>
+            </div>
+
+            <p class="mt-5 text-xs sm:text-sm text-stone-300 flex items-center gap-1.5">
+              <i data-lucide="info" class="w-4 h-4 text-amber-300 shrink-0"></i>
+              <span>Direct booking via Phone, WhatsApp, or Email — no online payment required on the website.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Hotel Contact Strip -->
+      <section class="bg-white border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+          <a href="tel:+918081025310" class="flex items-center gap-3 p-2 rounded-lg hover:bg-stone-50 transition-colors">
+            <span class="w-9 h-9 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <span class="block text-xs text-stone-500">Hotel Phone &amp; WhatsApp</span>
+              <span class="font-semibold text-stone-900">8081025310</span>
+            </div>
+          </a>
+
+          <a href="mailto:hotelsaipalaceayodhya@gmail.com" class="flex items-center gap-3 p-2 rounded-lg hover:bg-stone-50 transition-colors">
+            <span class="w-9 h-9 rounded-full bg-gold-50 text-gold-600 flex items-center justify-center shrink-0">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-xs text-stone-500">Hotel Email</span>
+              <span class="font-semibold text-stone-900 truncate block">hotelsaipalaceayodhya@gmail.com</span>
+            </div>
+          </a>
+
+          <a href="https://instagram.com/sai_palace_ayodhya" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2 rounded-lg hover:bg-stone-50 transition-colors">
+            <span class="w-9 h-9 rounded-full bg-pink-50 text-pink-700 flex items-center justify-center shrink-0">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <span class="block text-xs text-stone-500">Instagram</span>
+              <span class="font-semibold text-stone-900">@sai_palace_ayodhya</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Featured Rooms Preview -->
+      <section class="py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-gold-600">Comfortable &amp; Under Budget</span>
+              <h2 class="mt-1 font-serif text-3xl sm:text-4xl font-bold text-stone-900">Our Room Categories</h2>
+              <p class="mt-2 text-stone-600 text-sm sm:text-base">Clean luxury &amp; budget rooms designed for tourists and families.</p>
+            </div>
+            <a href="#/rooms" data-route="rooms" class="nav-route inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-800 shrink-0">
+              <span>See All Rooms &amp; Gallery</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              <img src="images/room-classic-1.jpg" alt="Classic Room" class="w-full room-img" />
+              <div class="p-5 flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-stone-900">Classic Room</h3>
+                  <p class="text-xs text-stone-500">Budget Friendly</p>
+                </div>
+                <div class="text-right">
+                  <span class="block text-xl font-bold text-brand-700">₹1,000</span>
+                  <span class="block text-[11px] text-stone-500">per night</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              <img src="images/room-deluxe-1.jpg" alt="Deluxe Room" class="w-full room-img" />
+              <div class="p-5 flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-stone-900">Deluxe Room</h3>
+                  <p class="text-xs text-stone-500">Popular Choice</p>
+                </div>
+                <div class="text-right">
+                  <span class="block text-xl font-bold text-brand-700">₹1,400</span>
+                  <span class="block text-[11px] text-stone-500">per night</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              <img src="images/room-luxury.jpg" alt="Luxury Room" class="w-full room-img" />
+              <div class="p-5 flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-stone-900">Luxury Room</h3>
+                  <p class="text-xs text-stone-500">Premium Comfort</p>
+                </div>
+                <div class="text-right">
+                  <span class="block text-xl font-bold text-brand-700">₹1,800</span>
+                  <span class="block text-[11px] text-stone-500">per night</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hotel Highlights Strip (Strictly Hotel Only) -->
+      <section class="py-14 bg-white border-y border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-5 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+              <i data-lucide="bed-double" class="w-5 h-5 text-brand-700 mb-3"></i>
+              <h3 class="font-semibold text-stone-900 text-sm">Luxury &amp; Budget Stay</h3>
+              <p class="mt-1 text-xs text-stone-600 leading-relaxed">Clean, peaceful rooms priced transparently from ₹1,000 to ₹1,800/night.</p>
+            </div>
+            <div class="p-5 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+              <i data-lucide="compass" class="w-5 h-5 text-amber-700 mb-3"></i>
+              <h3 class="font-semibold text-stone-900 text-sm">For Tourists Comfort</h3>
+              <p class="mt-1 text-xs text-stone-600 leading-relaxed">Ideal location on Airport Road near Coca-Cola Factory, Hansapur, Ayodhya.</p>
+            </div>
+            <div class="p-5 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+              <i data-lucide="sparkles" class="w-5 h-5 text-emerald-700 mb-3"></i>
+              <h3 class="font-semibold text-stone-900 text-sm">Boutique Hall</h3>
+              <p class="mt-1 text-xs text-stone-600 leading-relaxed">Well-suited boutique hall available for family gatherings and small functions.</p>
+            </div>
+            <div class="p-5 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+              <i data-lucide="briefcase" class="w-5 h-5 text-blue-700 mb-3"></i>
+              <h3 class="font-semibold text-stone-900 text-sm">B2B Available</h3>
+              <p class="mt-1 text-xs text-stone-600 leading-relaxed">Dedicated B2B hotel room rates for travel agents and group bookings.</p>
+            </div>
+          </div>
+          <div class="mt-8 text-center">
+            <a href="#/about" data-route="about" class="nav-route inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-stone-800 text-sm font-medium transition-colors">
+              <span>About Hotel Sai Palace &amp; Facilities</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Direct Hotel Booking Banner -->
+      <section class="py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="rounded-2xl bg-brand-800 text-white p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-md">
+            <div class="max-w-xl">
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold">Ready to Book Your Room at Sai Palace?</h2>
+              <p class="mt-2 text-sm sm:text-base text-brand-100">
+                No online payment needed. Reach out to our hotel desk directly by phone, WhatsApp, or email to check room availability.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <a href="#/contact" data-route="contact" data-contact-tab="hotel" class="nav-route inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white text-brand-800 hover:bg-amber-50 font-semibold text-sm transition-colors">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                <span>Contact Hotel Desk</span>
+              </a>
+              <a href="tel:+918081025310" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-brand-700 hover:bg-brand-600 border border-brand-600 text-white font-semibold text-sm transition-colors">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+                <span>Call 8081025310</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 2: ROOMS & GALLERY (HOTEL ONLY) ==================== -->
+    <div id="page-rooms" class="page-view hidden">
+      <section class="bg-stone-900 text-white py-12 sm:py-16 border-b border-stone-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <span class="text-xs font-semibold uppercase tracking-widest text-amber-300">Hotel Sai Palace Ayodhya</span>
+          <h1 class="mt-1 font-serif text-3xl sm:text-4xl font-bold">Rooms, Tariff &amp; Photo Gallery</h1>
+          <p class="mt-2 text-stone-300 text-sm sm:text-base max-w-2xl">
+            Browse our real room photographs and transparent per-night tariffs. To reserve any room, contact the hotel directly — no online payment required.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-14 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">Choose Your Room</h2>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium shrink-0">
+              <i data-lucide="phone-forwarded" class="w-4 h-4 text-amber-700 shrink-0"></i>
+              <span>Direct hotel booking — no online payment</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <!-- Room 1: ₹1,000 -->
+            <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+              <div class="relative group cursor-pointer" data-lightbox-index="0">
+                <img
+                  src="images/room-classic-1.jpg"
+                  alt="Classic Budget Room at Sai Palace Ayodhya"
+                  class="w-full room-img group-hover:scale-[1.02] transition-transform duration-300"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-stone-900/80 text-white text-xs font-medium backdrop-blur-sm">
+                  Budget Friendly
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-white/90 text-stone-800 text-xs font-medium shadow-sm flex items-center gap-1">
+                  <i data-lucide="maximize-2" class="w-3 h-3"></i> View Photo
+                </span>
+              </div>
+
+              <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900">Classic Room</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">Ideal for solo travelers &amp; couples</p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="block text-2xl font-bold text-brand-700">₹1,000</span>
+                    <span class="block text-[11px] text-stone-500">per night</span>
+                  </div>
+                </div>
+
+                <ul class="mt-4 space-y-2 text-sm text-stone-600 flex-1">
+                  <li class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                    <span>Comfortable double bed with fresh linen</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                    <span>Warm cove ceiling lighting &amp; ceiling fan</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                    <span>Work desk, mirror &amp; blackout curtains</span>
+                  </li>
+                </ul>
+
+                <div class="mt-6 pt-4 border-t border-stone-100">
+                  <button
+                    type="button"
+                    data-book-business="hotel"
+                    data-book-room="Classic Room (₹1,000 / night)"
+                    class="book-room-btn w-full py-2.5 px-4 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium transition-colors flex items-center justify-center gap-2"
+                  >
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span>Contact to Book</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Room 2: ₹1,400 -->
+            <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+              <div class="relative group cursor-pointer" data-lightbox-index="1">
+                <img
+                  src="images/room-deluxe-1.jpg"
+                  alt="Deluxe Room at Sai Palace Ayodhya"
+                  class="w-full room-img group-hover:scale-[1.02] transition-transform duration-300"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand-700/90 text-white text-xs font-medium backdrop-blur-sm">
+                  Popular Choice
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-white/90 text-stone-800 text-xs font-medium shadow-sm flex items-center gap-1">
+                  <i data-lucide="maximize-2" class="w-3 h-3"></i> View Photo
+                </span>
+              </div>
+
+              <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900">Deluxe Room</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">Modern interiors for extra comfort</p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="block text-2xl font-bold text-brand-700">₹1,400</span>
+                    <span class="block text-[11px] text-stone-500">per night</span>
+                  </div>
+                </div>
+
+                <ul class="mt-4 space-y-2 text-sm text-stone-600 flex-1">
+                  <li class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                    <span>Plush maroon headboard &amp; queen bed</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                    <span>Designer false ceiling &amp; fluted wall decor</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                    <span>Electric kettle, bedside table &amp; study desk</span>
+                  </li>
+                </ul>
+
+                <div class="mt-6 pt-4 border-t border-stone-100">
+                  <button
+                    type="button"
+                    data-book-business="hotel"
+                    data-book-room="Deluxe Room (₹1,400 / night)"
+                    class="book-room-btn w-full py-2.5 px-4 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium transition-colors flex items-center justify-center gap-2"
+                  >
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span>Contact to Book</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Room 3: ₹1,800 -->
+            <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+              <div class="relative group cursor-pointer" data-lightbox-index="2">
+                <img
+                  src="images/room-luxury.jpg"
+                  alt="Luxury Room at Sai Palace Ayodhya"
+                  class="w-full room-img group-hover:scale-[1.02] transition-transform duration-300"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-gold-600/95 text-white text-xs font-medium backdrop-blur-sm">
+                  Luxury Stay
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-white/90 text-stone-800 text-xs font-medium shadow-sm flex items-center gap-1">
+                  <i data-lucide="maximize-2" class="w-3 h-3"></i> View Photo
+                </span>
+              </div>
+
+              <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900">Luxury Room</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">Spacious premium wood-finish room</p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="block text-2xl font-bold text-brand-700">₹1,800</span>
+                    <span class="block text-[11px] text-stone-500">per night</span>
+                  </div>
+                </div>
+
+                <ul class="mt-4 space-y-2 text-sm text-stone-600 flex-1">
+                  <li class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                    <span>Rich wooden wall paneling &amp; warm ambiance</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                    <span>Spacious layout with seating table &amp; chair</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                    <span>Tiered cove lighting &amp; marble-finish flooring</span>
+                  </li>
+                </ul>
+
+                <div class="mt-6 pt-4 border-t border-stone-100">
+                  <button
+                    type="button"
+                    data-book-business="hotel"
+                    data-book-room="Luxury Room (₹1,800 / night)"
+                    class="book-room-btn w-full py-2.5 px-4 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium transition-colors flex items-center justify-center gap-2"
+                  >
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span>Contact to Book</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full Hotel Room Gallery -->
+      <section class="py-14 bg-white border-t border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="mb-8">
+            <span class="text-xs font-semibold uppercase tracking-widest text-gold-600">Inside Hotel Sai Palace</span>
+            <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-stone-900">Room Photo Gallery</h2>
+            <p class="mt-1.5 text-stone-600 text-sm">Click any photograph below to view full screen.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <button type="button" data-lightbox-index="0" class="group relative rounded-xl overflow-hidden bg-stone-200 border border-stone-200 text-left focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <img src="images/room-classic-1.jpg" alt="Classic Room view 1" class="w-full gallery-img group-hover:scale-105 transition-transform duration-300" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3">
+                <span class="text-white text-xs font-medium">Classic Room — ₹1,000 / night</span>
+              </div>
+            </button>
+
+            <button type="button" data-lightbox-index="1" class="group relative rounded-xl overflow-hidden bg-stone-200 border border-stone-200 text-left focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <img src="images/room-deluxe-1.jpg" alt="Deluxe Room view 1" class="w-full gallery-img group-hover:scale-105 transition-transform duration-300" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3">
+                <span class="text-white text-xs font-medium">Deluxe Room — ₹1,400 / night</span>
+              </div>
+            </button>
+
+            <button type="button" data-lightbox-index="2" class="group relative rounded-xl overflow-hidden bg-stone-200 border border-stone-200 text-left focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <img src="images/room-luxury.jpg" alt="Luxury Room" class="w-full gallery-img group-hover:scale-105 transition-transform duration-300" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3">
+                <span class="text-white text-xs font-medium">Luxury Room — ₹1,800 / night</span>
+              </div>
+            </button>
+
+            <button type="button" data-lightbox-index="3" class="group relative rounded-xl overflow-hidden bg-stone-200 border border-stone-200 text-left focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <img src="images/room-deluxe-2.jpg" alt="Deluxe Room with study table" class="w-full gallery-img group-hover:scale-105 transition-transform duration-300" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3">
+                <span class="text-white text-xs font-medium">Deluxe Room — Study Desk &amp; Seating</span>
+              </div>
+            </button>
+
+            <button type="button" data-lightbox-index="4" class="group relative rounded-xl overflow-hidden bg-stone-200 border border-stone-200 text-left focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <img src="images/room-classic-2.jpg" alt="Classic Room alternate angle" class="w-full gallery-img group-hover:scale-105 transition-transform duration-300" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3">
+                <span class="text-white text-xs font-medium">Classic Room — Warm Lighting View</span>
+              </div>
+            </button>
+
+            <button type="button" data-lightbox-index="5" class="group relative rounded-xl overflow-hidden bg-stone-200 border border-stone-200 text-left focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <img src="images/room-hero.jpg" alt="Bright guest room with desk and window" class="w-full gallery-img group-hover:scale-105 transition-transform duration-300" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3">
+                <span class="text-white text-xs font-medium">Bright Guest Room — Modern Interiors</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 3: ABOUT HOTEL (HOTEL ONLY) ==================== -->
+    <div id="page-about" class="page-view hidden">
+      <section class="bg-stone-900 text-white py-12 sm:py-16 border-b border-stone-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <span class="text-xs font-semibold uppercase tracking-widest text-amber-300">About Hotel Sai Palace Ayodhya</span>
+          <h1 class="mt-1 font-serif text-3xl sm:text-4xl font-bold">Hospitality, Boutique Hall &amp; B2B Stays</h1>
+          <p class="mt-2 text-stone-300 text-sm sm:text-base max-w-2xl">
+            Designed for tourists, families, and travel partners looking for a clean, comfortable hotel stay under budget on Airport Road, Ayodhya.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-14 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-6">
+            <img
+              src="images/room-deluxe-2.jpg"
+              alt="Sai Palace Ayodhya interior room"
+              class="w-full rounded-2xl shadow-md border border-stone-200 object-cover aspect-[4/3]"
+            />
+          </div>
+          <div class="lg:col-span-6 space-y-4">
+            <span class="text-xs font-semibold uppercase tracking-widest text-gold-600">Welcome to Hotel Sai Palace</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">Comfortable Stay &amp; Under Budget</h2>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+              <strong>Hotel Sai Palace Ayodhya</strong> offers a warm, peaceful, and affordable stay for tourists, families, and business visitors arriving in Ayodhya. Located right on Airport Road near Coca-Cola Factory and Jhunjhunwala PG College in Hansapur, our hotel combines modern room comfort with transparent pricing.
+            </p>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+              Whether you need a neat ₹1,000 Classic Room for a short visit, a spacious ₹1,800 Luxury Room for your family, our Boutique Hall for a gathering, or B2B group room blocks, our hotel desk is just a phone call or WhatsApp message away.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="#/rooms" data-route="rooms" class="nav-route inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium transition-colors">
+                <span>Explore Rooms</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#/contact" data-route="contact" data-contact-tab="hotel" class="nav-route inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-stone-300 hover:bg-stone-50 text-stone-800 text-sm font-medium transition-colors">
+                <span>Contact Hotel</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-14 bg-white border-y border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-semibold uppercase tracking-widest text-gold-600">Hotel Facilities</span>
+            <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-stone-900">What Hotel Sai Palace Offers</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-2xl bg-[#faf8f5] border border-stone-200 flex gap-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                <i data-lucide="bed-double" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-stone-900 text-lg">Luxury &amp; Budget Rooms</h3>
+                <p class="mt-1.5 text-sm text-stone-600 leading-relaxed">
+                  Three room categories (₹1,000, ₹1,400, and ₹1,800/night) featuring modern cove lighting, fresh linens, clean marble-finish floors, and neat work/seating areas.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#faf8f5] border border-stone-200 flex gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                <i data-lucide="compass" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-stone-900 text-lg">Tourists Comfort Stay</h3>
+                <p class="mt-1.5 text-sm text-stone-600 leading-relaxed">
+                  Quiet, welcoming hotel atmosphere tailored for Ayodhya visitors and families, with easy access via Airport Road in Hansapur (PIN 224001).
+                </p>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#faf8f5] border border-stone-200 flex gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-semibold text-stone-900 text-lg">Boutique Hall</h3>
+                <p class="mt-1.5 text-sm text-stone-600 leading-relaxed">
+                  Host small family celebrations, birthday parties, or intimate gatherings in our dedicated Boutique Hall.
+                </p>
+                <button type="button" data-book-business="hotel" data-book-room="Boutique Hall Enquiry" class="book-room-btn mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 hover:underline">
+                  <span>Enquire for Boutique Hall</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#faf8f5] border border-stone-200 flex gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
+                <i data-lucide="briefcase" class="w-6 h-6"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-semibold text-stone-900 text-lg">B2B Available</h3>
+                <p class="mt-1.5 text-sm text-stone-600 leading-relaxed">
+                  Travel agencies and group organizers can partner directly with Hotel Sai Palace Ayodhya for B2B room bookings and special group tariffs.
+                </p>
+                <button type="button" data-book-business="hotel" data-book-room="B2B / Group Booking Enquiry" class="book-room-btn mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 hover:underline">
+                  <span>Enquire for B2B Partnership</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="p-6 sm:p-8 rounded-2xl bg-white border border-stone-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="flex items-start gap-4">
+              <span class="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <h3 class="font-serif text-xl font-bold text-stone-900">Easy-to-Find Hotel Location</h3>
+                <p class="text-sm text-stone-600 mt-1">
+                  Near Coca-Cola Factory, Airport Road, Jhunjhunwala PG College, Hansapur, Ayodhya – 224001
+                </p>
+              </div>
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Jhunjhunwala+PG+College+Hansapur+Airport+Road+Ayodhya+224001"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-sm font-medium transition-colors shrink-0"
+            >
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+              <span>View on Google Maps</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 4: TOUR PACKAGES (SAI TOUR & TRAVELS ONLY) ==================== -->
+    <div id="page-tours" class="page-view hidden">
+      <section class="bg-slate-900 text-white py-12 sm:py-16 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="text-xs font-semibold uppercase tracking-widest text-amber-300">Sai Tour &amp; Travels Ayodhya</span>
+            <h1 class="mt-1 font-serif text-3xl sm:text-4xl font-bold">Pilgrimage Tour Packages</h1>
+            <p class="mt-2 text-slate-300 text-sm sm:text-base">
+              <em>Your Journey, Our Responsibility.</em> Customized spiritual tours across Ayodhya, Varanasi, and Prayagraj with reliable AC transportation and coordinated sightseeing.
+            </p>
+          </div>
+          <img
+            src="images/logo-sai-tour-travels.jpg"
+            alt="Sai Tour and Travels Ayodhya Logo"
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-amber-300 shadow-lg shrink-0"
+          />
+        </div>
+      </section>
+
+      <section class="py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <!-- Interactive Tabs -->
+          <div class="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="Tour Packages">
+            <button type="button" data-pkg-tab="pkg1" class="pkg-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors bg-slate-900 text-white border-slate-900 shadow-sm">
+              01. Ayodhya Spiritual Tour (2N / 3D)
+            </button>
+            <button type="button" data-pkg-tab="pkg2" class="pkg-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors bg-white text-stone-700 border-stone-300 hover:bg-stone-100">
+              02. Ayodhya – Varanasi (3N / 4D)
+            </button>
+            <button type="button" data-pkg-tab="pkg3" class="pkg-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors bg-white text-stone-700 border-stone-300 hover:bg-stone-100">
+              03. Complete Pilgrimage (4N / 5D)
+            </button>
+          </div>
+
+          <!-- Package 01 Panel -->
+          <div id="panel-pkg1" class="pkg-panel bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <div class="lg:col-span-5 relative bg-slate-900">
+                <img src="images/dest-ayodhya.jpg" alt="Ayodhya Saryu Aarti and Ram Ki Paidi" class="w-full h-64 lg:h-full object-cover" />
+                <div class="absolute bottom-4 left-4 right-4 bg-slate-950/85 backdrop-blur-sm text-white p-4 rounded-xl border border-white/15">
+                  <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Package 01 • 02 Nights / 03 Days</span>
+                  <h2 class="font-serif text-xl font-bold mt-0.5">Ayodhya Spiritual Tour</h2>
+                  <p class="text-xs text-slate-300 mt-1">Destination: Ayodhya • Customizable</p>
+                </div>
+              </div>
+              <div class="lg:col-span-7 p-6 sm:p-8 space-y-6">
+                <p class="text-sm text-stone-600 leading-relaxed">
+                  A short spiritual journey through the sacred city of Lord Shri Ram, including temple visits, local sightseeing, stay arrangements, and the evening Saryu Aarti.
+                </p>
+
+                <div class="space-y-4">
+                  <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 text-sm">Day 01 – Arrival &amp; Ayodhya Darshan</h3>
+                    <ul class="mt-2 space-y-1 text-sm text-stone-600 list-disc list-inside">
+                      <li>Pickup from Ayodhya Railway Station or airport, as arranged.</li>
+                      <li>Transfer to hotel, check-in and refreshment.</li>
+                      <li>Visit Shri Ram Janmabhoomi and Hanuman Garhi.</li>
+                      <li>Visit Kanak Bhawan, subject to available time.</li>
+                      <li>Explore local markets and attend the Saryu Aarti at Ram Ki Paidi.</li>
+                      <li>Return for overnight stay.</li>
+                    </ul>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 text-sm">Day 02 – Ayodhya Sightseeing</h3>
+                    <ul class="mt-2 space-y-1 text-sm text-stone-600 list-disc list-inside">
+                      <li>Breakfast at the hotel.</li>
+                      <li>Visit Dashrath Mahal, Sita Rasoi and Nageshwarnath Temple.</li>
+                      <li>Visit Guptar Ghat and Surya Kund, subject to timing and access.</li>
+                      <li>Return for dinner/overnight stay according to the selected plan.</li>
+                    </ul>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 text-sm">Day 03 – Departure</h3>
+                    <ul class="mt-2 space-y-1 text-sm text-stone-600 list-disc list-inside">
+                      <li>Breakfast and checkout.</li>
+                      <li>Optional time for local shopping if the departure schedule permits.</li>
+                      <li>Drop at the agreed railway station or airport. Tour concludes.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-stone-200">
+                  <div>
+                    <span class="block text-xs text-stone-500">Sai Tour &amp; Travels Quote</span>
+                    <span class="font-semibold text-stone-900 text-sm">Request a Custom Quote (No Online Payment)</span>
+                  </div>
+                  <button type="button" data-book-business="tours" data-book-room="Package 01: Ayodhya Spiritual Tour (2N/3D)" class="book-room-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span>Contact to Enquire</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package 02 Panel -->
+          <div id="panel-pkg2" class="pkg-panel hidden bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <div class="lg:col-span-5 relative bg-slate-900">
+                <img src="images/dest-varanasi.jpg" alt="Varanasi Ganga Ghat evening view" class="w-full h-64 lg:h-full object-cover" />
+                <div class="absolute bottom-4 left-4 right-4 bg-slate-950/85 backdrop-blur-sm text-white p-4 rounded-xl border border-white/15">
+                  <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Package 02 • 03 Nights / 04 Days</span>
+                  <h2 class="font-serif text-xl font-bold mt-0.5">Ayodhya – Varanasi Tour</h2>
+                  <p class="text-xs text-slate-300 mt-1">Destinations: Ayodhya &amp; Varanasi</p>
+                </div>
+              </div>
+              <div class="lg:col-span-7 p-6 sm:p-8 space-y-6">
+                <p class="text-sm text-stone-600 leading-relaxed">
+                  A combined pilgrimage covering the sacred temples and river aartis of both Ayodhya and Varanasi.
+                </p>
+
+                <div class="space-y-4">
+                  <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 text-sm">Day 01 – Arrival in Ayodhya</h3>
+                    <ul class="mt-2 space-y-1 text-sm text-stone-600 list-disc list-inside">
+                      <li>Pickup from Ayodhya Railway Station or airport; check-in and refreshment.</li>
+                      <li>Visit Ram Janmabhoomi, Hanuman Garhi and Kanak Bhawan.</li>
+                      <li>Attend the evening Saryu Aarti; overnight stay in Ayodhya.</li>
+                    </ul>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 text-sm">Day 02 – Ayodhya Sightseeing &amp; Transfer to Varanasi</h3>
+                    <ul class="mt-2 space-y-1 text-sm text-stone-600 list-disc list-inside">
+                      <li>Breakfast and checkout; visit Dashrath Mahal and remaining attractions as time allows.</li>
+                      <li>Drive to Varanasi (travel time depends on traffic and road conditions).</li>
+                      <li>Check in to the Varanasi hotel and enjoy free time; overnight stay in Varanasi.</li>
+                    </ul>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 text-sm">Day 03 – Varanasi Temple &amp; Ganga Darshan</h3>
+                    <ul class="mt-2 space-y-1 text-sm text-stone-600 list-disc list-inside">
+                      <li>Optional early-morning boat ride on the River Ganga; breakfast at the hotel.</li>
+                      <li>Visit Kashi Vishwanath Dham and Kaal Bhairav Temple.</li>
+                      <li>Visit Sankat Mochan Temple, Tulsi Manas Mandir and Bharat Mata Mandir.</li>
+                      <li>Attend the evening Ganga Aarti at Dashashwamedh Ghat; overnight stay.</li>
+                    </ul>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 text-sm">Day 04 – Departure</h3>
+                    <ul class="mt-2 space-y-1 text-sm text-stone-600 list-disc list-inside">
+                      <li>Breakfast and checkout; optional local shopping depending on departure time.</li>
+                      <li>Drop at the agreed Varanasi railway station or airport.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-stone-200">
+                  <div>
+                    <span class="block text-xs text-stone-500">Sai Tour &amp; Travels Quote</span>
+                    <span class="font-semibold text-stone-900 text-sm">Request a Custom Quote (No Online Payment)</span>
+                  </div>
+                  <button type="button" data-book-business="tours" data-book-room="Package 02: Ayodhya – Varanasi Tour (3N/4D)" class="book-room-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span>Contact to Enquire</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package 03 Panel -->
+          <div id="panel-pkg3" class="pkg-panel hidden bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <div class="lg:col-span-5 relative bg-slate-900">
+                <img src="images/dest-prayagraj.jpg" alt="Prayagraj Triveni Sangam boats" class="w-full h-64 lg:h-full object-cover" />
+                <div class="absolute bottom-4 left-4 right-4 bg-slate-950/85 backdrop-blur-sm text-white p-4 rounded-xl border border-white/15">
+                  <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Package 03 • 04 Nights / 05 Days</span>
+                  <h2 class="font-serif text-xl font-bold mt-0.5">Complete Pilgrimage</h2>
+                  <p class="text-xs text-slate-300 mt-1">Destinations: Ayodhya, Varanasi &amp; Prayagraj</p>
+                </div>
+              </div>
+              <div class="lg:col-span-7 p-6 sm:p-8 space-y-6">
+                <p class="text-sm text-stone-600 leading-relaxed">
+                  A complete multi-city pilgrimage combining Ayodhya, Varanasi, and Prayagraj in one well-coordinated journey.
+                </p>
+
+                <div class="space-y-4">
+                  <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 text-sm">Day 01 – Arrival &amp; Ayodhya Darshan</h3>
+                    <ul class="mt-2 space-y-1 text-sm text-stone-600 list-disc list-inside">
+                      <li>Pickup from Ayodhya Railway Station or airport and check-in.</li>
+                      <li>Visit Ram Janmabhoomi, Hanuman Garhi and Kanak Bhawan; attend evening Saryu Aarti.</li>
+                      <li>Overnight stay in Ayodhya.</li>
+                    </ul>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 text-sm">Day 02 – Ayodhya Sightseeing &amp; Varanasi Transfer</h3>
+                    <ul class="mt-2 space-y-1 text-sm text-stone-600 list-disc list-inside">
+                      <li>Breakfast and checkout; visit Dashrath Mahal, Sita Rasoi and Nageshwarnath Temple as time permits.</li>
+                      <li>Drive to Varanasi; check-in and overnight stay.</li>
+                    </ul>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 text-sm">Day 03 – Varanasi Sightseeing</h3>
+                    <ul class="mt-2 space-y-1 text-sm text-stone-600 list-disc list-inside">
+                      <li>Optional morning boat ride on the Ganga; visit Kashi Vishwanath Dham and Kaal Bhairav Temple.</li>
+                      <li>Visit Sankat Mochan Temple, Tulsi Manas Mandir and Bharat Mata Mandir; attend evening Ganga Aarti.</li>
+                      <li>Overnight stay in Varanasi.</li>
+                    </ul>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 text-sm">Day 04 – Varanasi to Prayagraj</h3>
+                    <ul class="mt-2 space-y-1 text-sm text-stone-600 list-disc list-inside">
+                      <li>Breakfast, checkout and drive to Prayagraj.</li>
+                      <li>Visit Triveni Sangam (optional boat ride and holy dip) and Bade Hanuman Ji Temple.</li>
+                      <li>Visit Akshayavat / Allahabad Fort only subject to current visitor access and local rules.</li>
+                      <li>Check-in and overnight stay in Prayagraj.</li>
+                    </ul>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 text-sm">Day 05 – Departure</h3>
+                    <ul class="mt-2 space-y-1 text-sm text-stone-600 list-disc list-inside">
+                      <li>Breakfast and checkout; drop at the agreed Prayagraj railway station or airport. Tour concludes.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-stone-200">
+                  <div>
+                    <span class="block text-xs text-stone-500">Sai Tour &amp; Travels Quote</span>
+                    <span class="font-semibold text-stone-900 text-sm">Request a Custom Quote (No Online Payment)</span>
+                  </div>
+                  <button type="button" data-book-business="tours" data-book-room="Package 03: Complete Pilgrimage – Ayodhya, Varanasi & Prayagraj (4N/5D)" class="book-room-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span>Contact to Enquire</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inclusions & Exclusions -->
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm">
+              <h3 class="font-serif text-xl font-bold text-stone-900 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
+                <span>Typical Package Inclusions</span>
+              </h3>
+              <ul class="mt-4 space-y-2 text-sm text-stone-600">
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span>Accommodation as per selected category &amp; confirmed itinerary.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span>Daily breakfast and dinner, when included in the final quote.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span>Private AC transportation for transfers and sightseeing per selected vehicle.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span>Pickup and drop at the agreed railway station or airport.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span>Sightseeing as listed in the final itinerary &amp; tour coordination/assistance.</span></li>
+              </ul>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm">
+              <h3 class="font-serif text-xl font-bold text-stone-900 flex items-center gap-2">
+                <i data-lucide="x-circle" class="w-5 h-5 text-rose-600"></i>
+                <span>Typical Package Exclusions</span>
+              </h3>
+              <ul class="mt-4 space-y-2 text-sm text-stone-600">
+                <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-stone-400 shrink-0 mt-0.5"></i><span>Train and flight tickets unless specifically included.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-stone-400 shrink-0 mt-0.5"></i><span>Lunch and meals not expressly listed in the booking confirmation.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-stone-400 shrink-0 mt-0.5"></i><span>Personal expenses, tips, laundry and shopping.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-stone-400 shrink-0 mt-0.5"></i><span>Special puja, VIP darshan or donation charges.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="minus" class="w-4 h-4 text-stone-400 shrink-0 mt-0.5"></i><span>Boat rides, entry fees or optional activities unless included.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Operational Notes -->
+          <div class="mt-6 p-5 sm:p-6 rounded-2xl bg-amber-50/80 border border-amber-200 text-sm text-amber-950">
+            <h3 class="font-semibold flex items-center gap-2">
+              <i data-lucide="alert-circle" class="w-4 h-4 text-amber-700 shrink-0"></i>
+              <span>Important Travel &amp; Operational Notes</span>
+            </h3>
+            <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-amber-900 list-disc list-inside">
+              <li>Temple entry, darshan arrangements and queue times are controlled by relevant authorities and may change.</li>
+              <li>Aarti timings, boat operations, road conditions and local access rules are reconfirmed before departure.</li>
+              <li>Allahabad Fort / Akshayavat access is subject to current visitor access and local rules.</li>
+              <li>Final pickup point, vehicle type, hotel category, meal plan, cancellation terms and total price are confirmed directly with you before booking.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 5: DESTINATIONS & TRANSPORT (SAI TOUR & TRAVELS ONLY) ==================== -->
+    <div id="page-destinations" class="page-view hidden">
+      <section class="bg-slate-900 text-white py-12 sm:py-16 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="text-xs font-semibold uppercase tracking-widest text-amber-300">Sai Tour &amp; Travels Ayodhya</span>
+            <h1 class="mt-1 font-serif text-3xl sm:text-4xl font-bold">Destination Guide &amp; Private Transport</h1>
+            <p class="mt-2 text-slate-300 text-sm sm:text-base">
+              Explore the sacred highlights of Ayodhya, Varanasi, and Prayagraj, and book comfortable private AC vehicles for airport/station transfers and sightseeing.
+            </p>
+          </div>
+          <img
+            src="images/logo-sai-tour-travels.jpg"
+            alt="Sai Tour and Travels Logo"
+            class="w-24 h-24 rounded-full object-cover border-2 border-amber-300 shadow-lg shrink-0"
+          />
+        </div>
+      </section>
+
+      <!-- 3 Destination Guides -->
+      <section class="py-14 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="mb-10">
+            <span class="text-xs font-semibold uppercase tracking-widest text-gold-600">Spiritual Circuit</span>
+            <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-stone-900">Key Pilgrimage Destinations</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+            <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm flex flex-col">
+              <img src="images/dest-ayodhya.jpg" alt="Ayodhya Saryu River Ghats" class="w-full room-img" />
+              <div class="p-6 flex-1 flex flex-col">
+                <h3 class="font-serif text-2xl font-bold text-stone-900">Ayodhya</h3>
+                <p class="text-xs text-gold-600 font-semibold uppercase tracking-wider mt-0.5">The Sacred Birthplace of Lord Shri Ram</p>
+                <p class="mt-3 text-sm text-stone-600 leading-relaxed flex-1">
+                  Experience deep devotion along the Saryu River, historic temples, and lamp-lit evening ghats with thoughtfully planned local sightseeing.
+                </p>
+                <div class="mt-4 pt-4 border-t border-stone-100">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Sightseeing Highlights</h4>
+                  <ul class="text-xs text-stone-700 space-y-1">
+                    <li>• Shri Ram Janmabhoomi &amp; Hanuman Garhi</li>
+                    <li>• Kanak Bhawan &amp; Dashrath Mahal</li>
+                    <li>• Saryu Aarti at Ram Ki Paidi</li>
+                    <li>• Sita Rasoi, Nageshwarnath Temple, Guptar Ghat &amp; Surya Kund</li>
+                  </ul>
+                </div>
+                <div class="mt-5 pt-4 border-t border-stone-100">
+                  <button type="button" data-book-business="tours" data-book-room="Package 01: Ayodhya Spiritual Tour (2N/3D)" class="book-room-btn w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span>Contact to Enquire</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm flex flex-col">
+              <img src="images/dest-varanasi.jpg" alt="Varanasi Ganga Aarti" class="w-full room-img" />
+              <div class="p-6 flex-1 flex flex-col">
+                <h3 class="font-serif text-2xl font-bold text-stone-900">Varanasi (Kashi)</h3>
+                <p class="text-xs text-gold-600 font-semibold uppercase tracking-wider mt-0.5">City of Temples &amp; Eternal Ghats</p>
+                <p class="mt-3 text-sm text-stone-600 leading-relaxed flex-1">
+                  Witness serene morning boat rides on the River Ganga, ancient shrines, and the iconic evening Ganga Aarti at Dashashwamedh Ghat.
+                </p>
+                <div class="mt-4 pt-4 border-t border-stone-100">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Sightseeing Highlights</h4>
+                  <ul class="text-xs text-stone-700 space-y-1">
+                    <li>• Kashi Vishwanath Dham &amp; Kaal Bhairav Temple</li>
+                    <li>• Sankat Mochan Temple &amp; Tulsi Manas Mandir</li>
+                    <li>• Bharat Mata Mandir</li>
+                    <li>• Evening Ganga Aarti &amp; optional morning boat ride</li>
+                  </ul>
+                </div>
+                <div class="mt-5 pt-4 border-t border-stone-100">
+                  <button type="button" data-book-business="tours" data-book-room="Package 02: Ayodhya – Varanasi Tour (3N/4D)" class="book-room-btn w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span>Contact to Enquire</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm flex flex-col">
+              <img src="images/dest-prayagraj.jpg" alt="Prayagraj Triveni Sangam" class="w-full room-img" />
+              <div class="p-6 flex-1 flex flex-col">
+                <h3 class="font-serif text-2xl font-bold text-stone-900">Prayagraj</h3>
+                <p class="text-xs text-gold-600 font-semibold uppercase tracking-wider mt-0.5">Sacred Triveni Sangam Confluence</p>
+                <p class="mt-3 text-sm text-stone-600 leading-relaxed flex-1">
+                  Complete your pilgrimage at the holy confluence of the Ganga, Yamuna, and mythical Saraswati rivers with boat visits and temple darshan.
+                </p>
+                <div class="mt-4 pt-4 border-t border-stone-100">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Sightseeing Highlights</h4>
+                  <ul class="text-xs text-stone-700 space-y-1">
+                    <li>• Triveni Sangam (optional boat ride &amp; holy dip)</li>
+                    <li>• Bade Hanuman Ji Temple</li>
+                    <li>• Akshayavat / Allahabad Fort (subject to visitor access &amp; local rules)</li>
+                  </ul>
+                </div>
+                <div class="mt-5 pt-4 border-t border-stone-100">
+                  <button type="button" data-book-business="tours" data-book-room="Package 03: Complete Pilgrimage – Ayodhya, Varanasi & Prayagraj (4N/5D)" class="book-room-btn w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span>Contact to Enquire</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Private AC Transportation -->
+      <section class="py-14 bg-white border-t border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="mb-10">
+            <span class="text-xs font-semibold uppercase tracking-widest text-gold-600">Sai Tour &amp; Travels Fleet</span>
+            <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-stone-900">Transportation Options</h2>
+            <p class="mt-1.5 text-sm text-stone-600 max-w-2xl">
+              Private AC vehicles available for Ayodhya, Varanasi &amp; Prayagraj sightseeing, intercity transfers, and airport/railway station pickup &amp; drop (subject to fleet availability).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-6 rounded-2xl bg-[#faf8f5] border border-stone-200 flex flex-col">
+              <div class="w-11 h-11 rounded-xl bg-slate-200 text-slate-800 flex items-center justify-center mb-4">
+                <i data-lucide="car" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-stone-900">AC Sedan</h3>
+              <p class="text-xs text-stone-500 mt-0.5">Best for couples &amp; small families</p>
+              <p class="mt-2.5 text-sm text-stone-600 flex-1">Comfortable air-conditioned sedan for airport/station transfers and local temple visits.</p>
+              <button type="button" data-book-business="tours" data-book-room="Transport Enquiry: AC Sedan" class="book-room-btn mt-4 w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                <span>Contact to Enquire</span>
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#faf8f5] border border-stone-200 flex flex-col">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-4">
+                <i data-lucide="truck" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-stone-900">AC SUV</h3>
+              <p class="text-xs text-stone-500 mt-0.5">Ideal for families with luggage</p>
+              <p class="mt-2.5 text-sm text-stone-600 flex-1">Spacious seating and smooth highway comfort for Ayodhya–Varanasi–Prayagraj routes.</p>
+              <button type="button" data-book-business="tours" data-book-room="Transport Enquiry: AC SUV" class="book-room-btn mt-4 w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                <span>Contact to Enquire</span>
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#faf8f5] border border-stone-200 flex flex-col">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-stone-900">Innova</h3>
+              <p class="text-xs text-stone-500 mt-0.5">Premium multi-city comfort</p>
+              <p class="mt-2.5 text-sm text-stone-600 flex-1">Preferred choice for multi-day spiritual circuits and senior citizen comfort.</p>
+              <button type="button" data-book-business="tours" data-book-room="Transport Enquiry: Innova" class="book-room-btn mt-4 w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                <span>Contact to Enquire</span>
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#faf8f5] border border-stone-200 flex flex-col">
+              <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center mb-4">
+                <i data-lucide="bus" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-stone-900">Tempo Traveller</h3>
+              <p class="text-xs text-stone-500 mt-0.5">Great for pilgrimage groups</p>
+              <p class="mt-2.5 text-sm text-stone-600 flex-1">Travel together comfortably for larger family yatras and group tour bookings.</p>
+              <button type="button" data-book-business="tours" data-book-room="Transport Enquiry: Tempo Traveller" class="book-room-btn mt-4 w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                <span>Contact to Enquire</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 6: CONTACT (CLEANLY SEPARATED BY BUSINESS) ==================== -->
+    <div id="page-contact" class="page-view hidden">
+      <section class="bg-stone-900 text-white py-12 sm:py-16 border-b border-stone-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <span class="text-xs font-semibold uppercase tracking-widest text-amber-300">Direct Contact &amp; Booking</span>
+          <h1 class="mt-1 font-serif text-3xl sm:text-4xl font-bold">Contact Us Directly</h1>
+          <p class="mt-2 text-stone-300 text-sm sm:text-base max-w-2xl">
+            Select the business you'd like to contact below. No online payment is taken on this website.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+          <!-- Business Switcher Tabs -->
+          <div class="inline-flex p-1.5 rounded-xl bg-stone-200/80 mb-8" role="tablist" aria-label="Select Business to Contact">
+            <button id="contactTabHotel" type="button" data-contact-switch="hotel" class="contact-tab-btn px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors bg-white text-brand-700 shadow-sm">
+              Hotel Sai Palace Ayodhya
+            </button>
+            <button id="contactTabTours" type="button" data-contact-switch="tours" class="contact-tab-btn px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors text-stone-600 hover:text-stone-900">
+              Sai Tour &amp; Travels Ayodhya
+            </button>
+          </div>
+
+          <!-- CONTACT PANEL A: HOTEL SAI PALACE ONLY -->
+          <div id="contactPanelHotel" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="lg:col-span-5 space-y-6">
+              <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 pb-3 border-b border-stone-100">
+                  <span class="w-10 h-10 rounded-lg bg-brand-700 text-amber-100 flex items-center justify-center font-serif font-bold text-lg shrink-0">SP</span>
+                  <div>
+                    <h2 class="font-serif text-lg font-bold text-stone-900">Hotel Sai Palace Ayodhya</h2>
+                    <p class="text-xs text-stone-500">Rooms, Boutique Hall &amp; B2B Hotel Desk</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-500">Hotel Address</h3>
+                    <p class="text-sm text-stone-800 font-medium mt-0.5 leading-relaxed">
+                      Sai Palace Ayodhya<br />
+                      Near Coca-Cola Factory, Airport Road,<br />
+                      Jhunjhunwala PG College, Hansapur,<br />
+                      Ayodhya – 224001
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-500">Hotel Phone &amp; WhatsApp</h3>
+                    <a href="tel:+918081025310" class="text-sm text-stone-900 font-semibold hover:text-brand-700 mt-0.5 inline-block">
+                      +91 8081025310
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-500">Hotel Email</h3>
+                    <a href="mailto:hotelsaipalaceayodhya@gmail.com" class="text-sm text-stone-900 font-semibold hover:text-brand-700 block break-all">
+                      hotelsaipalaceayodhya@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-500">Instagram</h3>
+                    <a href="https://instagram.com/sai_palace_ayodhya" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-900 font-semibold hover:text-brand-700 mt-0.5 inline-block">
+                      @sai_palace_ayodhya
+                    </a>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-stone-100 flex flex-wrap gap-2.5">
+                  <button
+                    id="copyContactBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#faf8f5] border border-stone-300 hover:bg-stone-100 text-stone-700 text-xs font-medium transition-colors"
+                  >
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Copy Hotel Contact</span>
+                  </button>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Jhunjhunwala+PG+College+Hansapur+Airport+Road+Ayodhya+224001"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#faf8f5] border border-stone-300 hover:bg-stone-100 text-stone-700 text-xs font-medium transition-colors"
+                  >
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Google Maps</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="p-6 sm:p-8 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-5">
+                  <div>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Hotel Room Booking Enquiry</h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Send your room dates directly to Hotel Sai Palace via WhatsApp or Email.</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold shrink-0">
+                    No Payment Online
+                  </span>
+                </div>
+
+                <form id="enquiryForm" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="guestName" class="block text-xs font-semibold text-stone-700 mb-1.5">Your Name</label>
+                      <input id="guestName" type="text" placeholder="Enter your name" class="w-full px-3.5 py-2.5 rounded-lg bg-[#faf8f5] border border-stone-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600" />
+                    </div>
+                    <div>
+                      <label for="roomSelect" class="block text-xs font-semibold text-stone-700 mb-1.5">Room / Hotel Service</label>
+                      <select id="roomSelect" class="w-full px-3.5 py-2.5 rounded-lg bg-[#faf8f5] border border-stone-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600">
+                        <option value="Classic Room (₹1,000 / night)">Classic Room — ₹1,000 / night</option>
+                        <option value="Deluxe Room (₹1,400 / night)">Deluxe Room — ₹1,400 / night</option>
+                        <option value="Luxury Room (₹1,800 / night)">Luxury Room — ₹1,800 / night</option>
+                        <option value="Boutique Hall Enquiry">Boutique Hall Enquiry</option>
+                        <option value="B2B / Group Booking Enquiry">B2B / Group Booking Enquiry</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label for="checkIn" class="block text-xs font-semibold text-stone-700 mb-1.5">Check-in Date</label>
+                      <input id="checkIn" type="date" class="w-full px-3.5 py-2.5 rounded-lg bg-[#faf8f5] border border-stone-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600" />
+                    </div>
+                    <div>
+                      <label for="checkOut" class="block text-xs font-semibold text-stone-700 mb-1.5">Check-out Date</label>
+                      <input id="checkOut" type="date" class="w-full px-3.5 py-2.5 rounded-lg bg-[#faf8f5] border border-stone-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600" />
+                    </div>
+                    <div>
+                      <label for="guestsCount" class="block text-xs font-semibold text-stone-700 mb-1.5">Guests</label>
+                      <select id="guestsCount" class="w-full px-3.5 py-2.5 rounded-lg bg-[#faf8f5] border border-stone-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600">
+                        <option value="1 Guest">1 Guest</option>
+                        <option value="2 Guests" selected>2 Guests</option>
+                        <option value="3 Guests">3 Guests</option>
+                        <option value="4+ Guests (Family / Group)">4+ Guests (Family / Group)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="guestNotes" class="block text-xs font-semibold text-stone-700 mb-1.5">Message / Special Request (Optional)</label>
+                    <textarea id="guestNotes" rows="3" placeholder="e.g., Arrival time, number of rooms needed, Boutique Hall date, B2B agency name..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#faf8f5] border border-stone-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600"></textarea>
+                  </div>
+
+                  <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button
+                      id="sendWhatsappBtn"
+                      type="button"
+                      class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors shadow-sm"
+                    >
+                      <i data-lucide="message-circle" class="w-4 h-4"></i>
+                      <span>Send on WhatsApp</span>
+                    </button>
+                    <button
+                      id="sendEmailBtn"
+                      type="button"
+                      class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold transition-colors shadow-sm"
+                    >
+                      <i data-lucide="mail" class="w-4 h-4"></i>
+                      <span>Email Hotel Desk</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONTACT PANEL B: SAI TOUR & TRAVELS ONLY -->
+          <div id="contactPanelTours" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="lg:col-span-5 space-y-6">
+              <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 pb-3 border-b border-stone-100">
+                  <img
+                    src="images/logo-sai-tour-travels.jpg"
+                    alt="Sai Tour and Travels Ayodhya Logo"
+                    class="w-12 h-12 rounded-full object-cover border border-amber-300 shrink-0"
+                  />
+                  <div>
+                    <h2 class="font-serif text-lg font-bold text-stone-900">Sai Tour &amp; Travels Ayodhya</h2>
+                    <p class="text-xs text-stone-500">Your Journey, Our Responsibility</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-500">Tours Phone &amp; WhatsApp</h3>
+                    <a href="tel:+918081025310" class="text-sm text-stone-900 font-semibold hover:text-slate-800 mt-0.5 inline-block">
+                      +91 8081025310
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-500">Tour &amp; Travels Email</h3>
+                    <a href="mailto:saitourandtravelsayodhya@gmail.com" class="text-sm text-stone-900 font-semibold hover:text-slate-800 block break-all">
+                      saitourandtravelsayodhya@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-500">Service Destinations</h3>
+                    <p class="text-sm text-stone-800 font-medium mt-0.5">Ayodhya • Varanasi • Prayagraj</p>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-stone-100">
+                  <button
+                    id="copyToursContactBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#faf8f5] border border-stone-300 hover:bg-stone-100 text-stone-700 text-xs font-medium transition-colors"
+                  >
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Copy Tours Contact</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="p-6 sm:p-8 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-5">
+                  <div>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Tour Package &amp; Transport Enquiry</h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Send your travel dates directly to Sai Tour &amp; Travels via WhatsApp or Email.</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold shrink-0">
+                    No Payment Online
+                  </span>
+                </div>
+
+                <form id="tourEnquiryForm" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="tourGuestName" class="block text-xs font-semibold text-stone-700 mb-1.5">Your Name</label>
+                      <input id="tourGuestName" type="text" placeholder="Enter your name" class="w-full px-3.5 py-2.5 rounded-lg bg-[#faf8f5] border border-stone-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-slate-800" />
+                    </div>
+                    <div>
+                      <label for="tourServiceSelect" class="block text-xs font-semibold text-stone-700 mb-1.5">Tour Package or Vehicle</label>
+                      <select id="tourServiceSelect" class="w-full px-3.5 py-2.5 rounded-lg bg-[#faf8f5] border border-stone-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-slate-800">
+                        <optgroup label="Pilgrimage Tour Packages">
+                          <option value="Package 01: Ayodhya Spiritual Tour (2N/3D)">Package 01: Ayodhya Spiritual Tour (2N/3D)</option>
+                          <option value="Package 02: Ayodhya – Varanasi Tour (3N/4D)">Package 02: Ayodhya – Varanasi Tour (3N/4D)</option>
+                          <option value="Package 03: Complete Pilgrimage – Ayodhya, Varanasi & Prayagraj (4N/5D)">Package 03: Complete Pilgrimage (4N/5D)</option>
+                        </optgroup>
+                        <optgroup label="Private AC Transportation">
+                          <option value="Transport Enquiry: AC Sedan">Transport: AC Sedan</option>
+                          <option value="Transport Enquiry: AC SUV">Transport: AC SUV</option>
+                          <option value="Transport Enquiry: Innova">Transport: Innova</option>
+                          <option value="Transport Enquiry: Tempo Traveller">Transport: Tempo Traveller</option>
+                        </optgroup>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label for="tourStartDate" class="block text-xs font-semibold text-stone-700 mb-1.5">Travel Start Date</label>
+                      <input id="tourStartDate" type="date" class="w-full px-3.5 py-2.5 rounded-lg bg-[#faf8f5] border border-stone-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-slate-800" />
+                    </div>
+                    <div>
+                      <label for="tourGuestsCount" class="block text-xs font-semibold text-stone-700 mb-1.5">Travelers</label>
+                      <select id="tourGuestsCount" class="w-full px-3.5 py-2.5 rounded-lg bg-[#faf8f5] border border-stone-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-slate-800">
+                        <option value="1–2 Travelers">1–2 Travelers</option>
+                        <option value="3–4 Travelers" selected>3–4 Travelers</option>
+                        <option value="5–7 Travelers">5–7 Travelers</option>
+                        <option value="8+ Travelers (Group)">8+ Travelers (Group)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="pickupLocation" class="block text-xs font-semibold text-stone-700 mb-1.5">Pickup / Drop Point</label>
+                      <input id="pickupLocation" type="text" placeholder="Airport / Railway Station" class="w-full px-3.5 py-2.5 rounded-lg bg-[#faf8f5] border border-stone-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-slate-800" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="tourNotes" class="block text-xs font-semibold text-stone-700 mb-1.5">Trip Details / Requests (Optional)</label>
+                    <textarea id="tourNotes" rows="3" placeholder="e.g., Preferred vehicle type, meal plan, custom sightseeing stops..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#faf8f5] border border-stone-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-slate-800"></textarea>
+                  </div>
+
+                  <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button
+                      id="sendTourWhatsappBtn"
+                      type="button"
+                      class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors shadow-sm"
+                    >
+                      <i data-lucide="message-circle" class="w-4 h-4"></i>
+                      <span>Send Tour Enquiry on WhatsApp</span>
+                    </button>
+                    <button
+                      id="sendTourEmailBtn"
+                      type="button"
+                      class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors shadow-sm"
+                    >
+                      <i data-lucide="mail" class="w-4 h-4"></i>
+                      <span>Email Sai Tour &amp; Travels</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Context-Aware Footer (Shows Hotel Footer on Hotel pages, Tours Footer on Tour pages) -->
+  <footer class="bg-stone-900 text-stone-300 py-10 mt-auto">
+    <div id="footerHotel" class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="font-serif text-xl font-bold text-white">Hotel Sai Palace Ayodhya</span>
+        <p class="text-xs text-stone-400 mt-1 max-w-md">
+          Near Coca-Cola Factory, Airport Road, Jhunjhunwala PG College, Hansapur, Ayodhya – 224001
+        </p>
+      </div>
+      <div class="flex flex-col md:items-end gap-2">
+        <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-stone-300">
+          <a href="#/home" data-route="home" class="nav-route hover:text-white transition-colors">Home</a>
+          <a href="#/rooms" data-route="rooms" class="nav-route hover:text-white transition-colors">Rooms &amp; Gallery</a>
+          <a href="#/about" data-route="about" class="nav-route hover:text-white transition-colors">About Hotel</a>
+          <a href="#/contact" data-route="contact" data-contact-tab="hotel" class="nav-route hover:text-white transition-colors">Contact Hotel</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-stone-400">
+          <a href="tel:+918081025310" class="hover:text-white transition-colors">Phone: 8081025310</a>
+          <span>•</span>
+          <a href="mailto:hotelsaipalaceayodhya@gmail.com" class="hover:text-white transition-colors">hotelsaipalaceayodhya@gmail.com</a>
+          <span>•</span>
+          <a href="https://instagram.com/sai_palace_ayodhya" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">@sai_palace_ayodhya</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="footerTours" class="hidden max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <img
+          src="images/logo-sai-tour-travels.jpg"
+          alt="Sai Tour and Travels Logo"
+          class="w-12 h-12 rounded-full object-cover border border-amber-300/80 shrink-0"
+        />
+        <div>
+          <span class="font-serif text-lg font-bold text-white">Sai Tour &amp; Travels Ayodhya</span>
+          <p class="text-xs text-stone-400 mt-0.5">Your Journey, Our Responsibility • Ayodhya • Varanasi • Prayagraj</p>
+        </div>
+      </div>
+      <div class="flex flex-col md:items-end gap-2">
+        <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-stone-300">
+          <a href="#/tours" data-route="tours" class="nav-route hover:text-white transition-colors">Tour Packages</a>
+          <a href="#/destinations" data-route="destinations" class="nav-route hover:text-white transition-colors">Destinations &amp; Transport</a>
+          <a href="#/contact" data-route="contact" data-contact-tab="tours" class="nav-route hover:text-white transition-colors">Contact Tours</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-stone-400">
+          <a href="tel:+918081025310" class="hover:text-white transition-colors">Phone: 8081025310</a>
+          <span>•</span>
+          <a href="mailto:saitourandtravelsayodhya@gmail.com" class="hover:text-white transition-colors">saitourandtravelsayodhya@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    id="floatingWhatsapp"
+    href="https://wa.me/918081025310?text=Hello%20Sai%20Palace%20Ayodhya%2C%20I%20would%20like%20to%20enquire%20about%20a%20room."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-lg transition-transform hover:scale-105"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Room Photo Viewer">
+    <button id="lightboxClose" type="button" aria-label="Close photo viewer" class="absolute top-4 right-4 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+
+    <button id="lightboxPrev" type="button" aria-label="Previous photo" class="absolute left-3 sm:left-6 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+
+    <div class="max-w-3xl w-full flex flex-col items-center">
+      <img id="lightboxImg" src="" alt="Room preview" class="max-h-[78vh] max-w-full rounded-xl shadow-2xl object-contain" />
+      <p id="lightboxCaption" class="mt-3 text-sm text-stone-200 font-medium text-center"></p>
+    </div>
+
+    <button id="lightboxNext" type="button" aria-label="Next photo" class="absolute right-3 sm:right-6 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-20 right-5 z-50 px-4 py-3 rounded-xl bg-stone-900 text-white text-sm font-medium shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">Copied!</span>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

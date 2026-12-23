@@ -1,0 +1,21 @@
+/* Hotel Sai Palace Ayodhya & Sai Tour & Travels — Custom Styles */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #faf8f5;
+  color: #1f2937;
+}
+.room-img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.gallery-img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.page-view {
+  animation: pageFadeIn 0.22s ease-out;
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
